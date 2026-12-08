@@ -1,0 +1,408 @@
+{
+  "name": "Omar",
+  "alias": "VANITAS",
+  "nationality": "Egyptian",
+  "updated": "2026-12-08",
+  "website": "https://vanitasbot.my.id",
+  "platform": "https://vanitasx.com",
+  "github": "https://github.com/sovereignempirex-ux",
+  "quote": "Don’t worry, nothing is impossible with knowledge.",
+  "bio": {
+    "en": "Egyptian student, independent software developer and founder of Vanitas. Building toward an independent Arabic digital ecosystem. Arabic native, English approximately B1, Japanese in progress.",
+    "ar": "طالب مصري ومطور برمجيات مستقل ومؤسس فانيتاس. أطمح لبناء منظومة رقمية عربية مستقلة. العربية لغتي الأساسية، الإنجليزية B1 تقريبًا، واليابانية قيد التعلم."
+  },
+  "skills": [
+    {
+      "en": "Programming Languages",
+      "ar": "لغات البرمجة",
+      "items": [
+        {
+          "name": "JavaScript",
+          "status": "practical"
+        },
+        {
+          "name": "TypeScript",
+          "status": "practical"
+        },
+        {
+          "name": "Python",
+          "status": "unclassified"
+        },
+        {
+          "name": "Go",
+          "status": "unclassified"
+        },
+        {
+          "name": "Kotlin",
+          "status": "unclassified"
+        },
+        {
+          "name": "Swift",
+          "status": "unclassified"
+        },
+        {
+          "name": "C#",
+          "status": "unclassified"
+        },
+        {
+          "name": "Solidity",
+          "status": "unclassified"
+        },
+        {
+          "name": "Bash",
+          "status": "unclassified"
+        },
+        {
+          "name": "R",
+          "status": "unclassified"
+        },
+        {
+          "name": "HTML & CSS",
+          "status": "practical"
+        }
+      ]
+    },
+    {
+      "en": "Web Development",
+      "ar": "تطوير الويب",
+      "items": [
+        {
+          "name": "React",
+          "status": "practical"
+        },
+        {
+          "name": "Next.js",
+          "status": "unclassified"
+        },
+        {
+          "name": "Node.js",
+          "status": "practical"
+        },
+        {
+          "name": "Express.js",
+          "status": "unclassified"
+        },
+        {
+          "name": "FastAPI",
+          "status": "unclassified"
+        },
+        {
+          "name": "Tailwind CSS",
+          "status": "unclassified"
+        },
+        {
+          "name": "REST APIs",
+          "status": "practical"
+        },
+        {
+          "name": "Full-stack Development",
+          "status": "unclassified"
+        }
+      ]
+    },
+    {
+      "en": "Cloud & Infrastructure",
+      "ar": "السحابة والبنية التحتية",
+      "items": [
+        {
+          "name": "AWS EC2",
+          "status": "practical"
+        },
+        {
+          "name": "Cloudflare",
+          "status": "practical"
+        },
+        {
+          "name": "Vercel",
+          "status": "practical"
+        },
+        {
+          "name": "Docker",
+          "status": "unclassified"
+        },
+        {
+          "name": "Linux",
+          "status": "practical"
+        },
+        {
+          "name": "DNS Management",
+          "status": "practical"
+        },
+        {
+          "name": "Domain Management",
+          "status": "practical"
+        },
+        {
+          "name": "CI/CD",
+          "status": "unclassified"
+        },
+        {
+          "name": "GitHub Actions",
+          "status": "practical"
+        }
+      ]
+    },
+    {
+      "en": "Databases",
+      "ar": "قواعد البيانات",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "status": "unclassified"
+        },
+        {
+          "name": "Supabase",
+          "status": "unclassified"
+        },
+        {
+          "name": "MongoDB",
+          "status": "unclassified"
+        },
+        {
+          "name": "SQLite",
+          "status": "unclassified"
+        },
+        {
+          "name": "Firebase",
+          "status": "unclassified"
+        }
+      ]
+    },
+    {
+      "en": "Artificial Intelligence",
+      "ar": "الذكاء الاصطناعي",
+      "items": [
+        {
+          "name": "AI Model Integration",
+          "status": "practical"
+        },
+        {
+          "name": "Multi-model Orchestration",
+          "status": "unclassified"
+        },
+        {
+          "name": "AI Agents",
+          "status": "unclassified"
+        },
+        {
+          "name": "Tool Calling",
+          "status": "unclassified"
+        },
+        {
+          "name": "Memory Systems",
+          "status": "practical"
+        },
+        {
+          "name": "Context Management",
+          "status": "unclassified"
+        },
+        {
+          "name": "Automated Error Detection",
+          "status": "unclassified"
+        },
+        {
+          "name": "Modular AI Architecture",
+          "status": "unclassified"
+        }
+      ]
+    },
+    {
+      "en": "Cybersecurity",
+      "ar": "الأمن السيبراني",
+      "items": [
+        {
+          "name": "API Security",
+          "status": "unclassified"
+        },
+        {
+          "name": "RBAC",
+          "status": "unclassified"
+        },
+        {
+          "name": "OAuth 2.0",
+          "status": "unclassified"
+        },
+        {
+          "name": "Rate Limiting",
+          "status": "unclassified"
+        },
+        {
+          "name": "SQL Injection Prevention",
+          "status": "unclassified"
+        },
+        {
+          "name": "XSS Protection",
+          "status": "unclassified"
+        },
+        {
+          "name": "CSP & HSTS",
+          "status": "unclassified"
+        },
+        {
+          "name": "Authentication Systems",
+          "status": "unclassified"
+        },
+        {
+          "name": "Security Monitoring",
+          "status": "unclassified"
+        }
+      ]
+    },
+    {
+      "en": "Additional Skills",
+      "ar": "مهارات إضافية",
+      "items": [
+        {
+          "name": "Technical SEO",
+          "status": "practical"
+        },
+        {
+          "name": "WhatsApp Bot Development",
+          "status": "practical"
+        },
+        {
+          "name": "Software Architecture",
+          "status": "unclassified"
+        },
+        {
+          "name": "Automation",
+          "status": "practical"
+        },
+        {
+          "name": "Android Development",
+          "status": "unclassified"
+        },
+        {
+          "name": "Game Development",
+          "status": "unclassified"
+        },
+        {
+          "name": "Technical Documentation",
+          "status": "practical"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Vanitas",
+      "status": "active",
+      "en": "Integrated developer tools, APIs and AI.",
+      "ar": "منصة متكاملة لأدوات المطورين والذكاء الاصطناعي وواجهات API",
+      "tech": [
+        "TypeScript",
+        "REST APIs"
+      ],
+      "url": "https://vanitasx.com"
+    },
+    {
+      "name": "Nova",
+      "status": "beta",
+      "en": "AI and entertainment platform.",
+      "ar": "منصة ذكاء اصطناعي وترفيه",
+      "tech": []
+    },
+    {
+      "name": "Quran Al-Shamela",
+      "status": "active",
+      "en": "Quran and Islamic knowledge.",
+      "ar": "القرآن الكريم والمعرفة الإسلامية",
+      "tech": []
+    },
+    {
+      "name": "LumiNex",
+      "status": "active",
+      "en": "WhatsApp automation, administration and memory.",
+      "ar": "بوت واتساب للإدارة والأتمتة والذاكرة",
+      "tech": [
+        "Node.js",
+        "Baileys"
+      ]
+    },
+    {
+      "name": "V.D",
+      "status": "experimental",
+      "en": "Research into modular AI.",
+      "ar": "تجارب في هندسة الذكاء الاصطناعي المعيارية",
+      "tech": []
+    },
+    {
+      "name": "8.D",
+      "status": "experimental",
+      "en": "Supervision, verification and security research.",
+      "ar": "تجارب الإشراف والتحقق والأمان",
+      "tech": []
+    },
+    {
+      "name": "V9",
+      "status": "experimental",
+      "en": "Connecting models with tools and exploring tool creation.",
+      "ar": "ربط النماذج بالأدوات وتجارب إنشاء الأدوات",
+      "tech": []
+    },
+    {
+      "name": "Vibe AI",
+      "status": "development",
+      "en": "AI platform and coding agents.",
+      "ar": "منصة ذكاء اصطناعي ووكلاء برمجيون",
+      "tech": []
+    },
+    {
+      "name": "Vanitas Playground",
+      "status": "active",
+      "en": "Games and creative tools.",
+      "ar": "ألعاب وأدوات إبداعية",
+      "tech": []
+    },
+    {
+      "name": "Vanitas Advanced SEO Engine",
+      "status": "development",
+      "en": "Search indexing and monitoring tools.",
+      "ar": "أدوات مراقبة وتحسين الفهرسة",
+      "tech": [
+        "TypeScript"
+      ]
+    },
+    {
+      "name": "Systemeror Vanitas",
+      "status": "experimental",
+      "en": "Software monitoring and error detection research.",
+      "ar": "تجارب مراقبة البرمجيات واكتشاف الأخطاء",
+      "tech": []
+    },
+    {
+      "name": "Vanitas Languages",
+      "status": "experimental",
+      "en": "Programming language experiments.",
+      "ar": "تجارب تطوير لغات البرمجة",
+      "tech": []
+    },
+    {
+      "name": "Vanitas Glass Desktop",
+      "status": "experimental",
+      "en": "Operating system interface customization.",
+      "ar": "تجارب تخصيص واجهات أنظمة التشغيل",
+      "tech": []
+    }
+  ],
+  "interests": {
+    "en": "Novels · Arabic poetry · Mathematics · Science · Chess · Basketball · Tennis · Game design · Languages",
+    "ar": "الروايات · الشعر العربي · الرياضيات · العلوم · الشطرنج · كرة السلة · التنس · تصميم الألعاب · تعلم اللغات"
+  },
+  "books": [
+    "ليلة شيطان",
+    "ربيع الفردوس",
+    "وقع علاقة",
+    "جحيم علاقة",
+    "حكاية من بين حكم",
+    "من أنا؟",
+    "ذكريات فانيتاس"
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-06",
+      "en": "Vanitas moved to its independent main domain vanitasx.com.",
+      "ar": "انتقال فانيتاس إلى نطاقه الرئيسي المستقل vanitasx.com."
+    }
+  ]
+}

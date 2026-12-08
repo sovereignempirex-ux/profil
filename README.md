@@ -25,9 +25,7 @@
 <a href="https://discord.gg/qzvHxkmnh">
   <img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=5865F2" alt="Discord" />
 </a>
-<a href="https://wa.me/201283073813">
-  <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=25D366" alt="WhatsApp" />
-</a>
+
 <a href="https://whatsapp.com/channel/0029Vb8glFqJkK7EdMYrao0K">
   <img src="https://img.shields.io/badge/Channel-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=128C7E" alt="WhatsApp Channel" />
 </a>
@@ -483,9 +481,7 @@ My approach to building systems follows a clean, layered architecture designed f
   <img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=5865F2" alt="Discord" />
 </a>
 &nbsp;
-<a href="https://wa.me/201283073813">
-  <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=25D366" alt="WhatsApp" />
-</a>
+
 &nbsp;
 <a href="https://whatsapp.com/channel/0029Vb8glFqJkK7EdMYrao0K">
   <img src="https://img.shields.io/badge/WhatsApp%20Channel-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=128C7E" alt="WhatsApp Channel" />
@@ -530,3 +526,8 @@ My approach to building systems follows a clean, layered architecture designed f
 <img src="https://capsule-render.vercel.app/api?type=waving&color=8A2BE2&height=120&section=footer&text=&fontSize=0" width="100%" />
 
 </div>
+
+
+## Portfolio update — 2026-12-08
+
+The existing static site remains the foundation. Edit `profile.json` for portfolio data; `portfolio.js` renders the additional bilingual directory and public GitHub data with a 15-minute local cache. `portfolio.css` extends the existing theme. Main platform: https://vanitasx.com. Personal site: https://vanitasbot.my.id. Unclassified skills are not assigned proficiency scores. Experimental projects are not presented as finished products.
