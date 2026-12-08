@@ -300,14 +300,16 @@
       "status": "beta",
       "en": "AI and entertainment platform.",
       "ar": "منصة ذكاء اصطناعي وترفيه",
-      "tech": []
+      "tech": [],
+      "url": "https://nova.vanitasx.com"
     },
     {
       "name": "Quran Al-Shamela",
       "status": "active",
       "en": "Quran and Islamic knowledge.",
       "ar": "القرآن الكريم والمعرفة الإسلامية",
-      "tech": []
+      "tech": [],
+      "url": "https://quran-alshamela.vanitasbot.my.id"
     },
     {
       "name": "LumiNex",
@@ -352,7 +354,8 @@
       "status": "active",
       "en": "Games and creative tools.",
       "ar": "ألعاب وأدوات إبداعية",
-      "tech": []
+      "tech": [],
+      "url": "https://vanitas-playground.vercel.app"
     },
     {
       "name": "Vanitas Advanced SEO Engine",
@@ -375,7 +378,8 @@
       "status": "experimental",
       "en": "Programming language experiments.",
       "ar": "تجارب تطوير لغات البرمجة",
-      "tech": []
+      "tech": [],
+      "url": "https://languages.vanitasx.com"
     },
     {
       "name": "Vanitas Glass Desktop",
@@ -383,6 +387,14 @@
       "en": "Operating system interface customization.",
       "ar": "تجارب تخصيص واجهات أنظمة التشغيل",
       "tech": []
+    },
+    {
+      "name": "Vanitas Developer Portal",
+      "status": "active",
+      "en": "Developer documentation and API resources.",
+      "ar": "توثيق المطورين وموارد واجهات API.",
+      "tech": [],
+      "url": "https://dev.vanitasbot.my.id"
     }
   ],
   "interests": {
