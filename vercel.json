@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/ar",
+      "destination": "/ar/index.html"
+    },
+    {
+      "source": "/:legacy((?:ar/|en/|ja/|fr/|de/|es/|tr/)?(?:docs|support|islamic|languages|login|register|vision|status|announcements|downloads|playground|ai|dark-gpt|image-studio|site-builder|wiki(?:/[a-z0-9-]+)?))",
+      "destination": "/api/migrate?__vanitas_path=:legacy"
+    }
+  ]
+}
