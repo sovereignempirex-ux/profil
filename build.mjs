@@ -14,6 +14,9 @@ await mkdir('dist/ar', { recursive: true });
 for (const file of ['portfolio.css', 'portfolio.js', 'i18n.js', 'profile.json', 'robots.txt', 'site.webmanifest', 'favicon.svg', 'favicon-16.png', 'favicon-32.png', 'icon-512.png', 'apple-touch-icon.png']) {
   await cp(file, 'dist/' + file);
 }
+const indexNowKey = (await readFile('indexnow-key.txt', 'utf8')).trim();
+if (!/^[a-f0-9]{32}$/.test(indexNowKey)) throw new Error('Invalid IndexNow verification key');
+await writeFile('dist/' + indexNowKey + '.txt', indexNowKey);
 for (const [language, entry] of Object.entries(copy)) {
   const ar = language === 'ar';
   const $ = load(source);
