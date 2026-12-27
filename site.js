@@ -7,12 +7,25 @@
     document.getElementById('year').textContent=new Date().getFullYear();
     const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-    const sections=[...document.querySelectorAll('main section[id]')], links=[...document.querySelectorAll('.nav-links a')];
-    const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
-    sections.forEach(section=>activeObserver.observe(section));
+    // Observe only navigation targets; intermediary sections should not clear the active link.
+    const links=[...document.querySelectorAll('.nav-links a')];
+    const targets=links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    const setActive=id=>links.forEach(link=>{const active=link.hash==='#'+id;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
     const progress=document.getElementById('progress');
-    const updateProgress=()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};
-    window.addEventListener('scroll',updateProgress,{passive:true});
+    let scrollFrame=0;
+    function updateNavigation(){
+      scrollFrame=0;
+      const h=document.documentElement;
+      const max=h.scrollHeight-h.clientHeight;
+      const atBottom=max>0&&h.scrollTop>=max-8;
+      const threshold=navShell.offsetHeight+Math.min(120,innerHeight*.15);
+      const current=atBottom?targets.at(-1):targets.reduce((selected,el)=>el.getBoundingClientRect().top<=threshold?el:selected,targets[0]);
+      if(current)setActive(current.id);
+      progress.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';
+    }
+    function scheduleNavigation(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateNavigation)}
+    window.addEventListener('scroll',scheduleNavigation,{passive:true});
+    window.addEventListener('resize',scheduleNavigation,{passive:true});scheduleNavigation();
     const COMMUNITY_URL='https://vanitasx.com/api/v1/community';
     const liveCells=['liveUsers','liveActive','liveKeys','liveReqs','liveBots'].map(id=>document.getElementById(id));
     function animateValue(el,to){const value=Number(to);el.textContent=to==null||!Number.isFinite(value)?'—':value.toLocaleString(document.documentElement.lang==='ar'?'ar-EG':'en-US')}

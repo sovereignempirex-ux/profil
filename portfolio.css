@@ -83,3 +83,63 @@ main>section:not(.hero):not(.metrics){padding-block:clamp(58px,7.2vw,96px);}
 @media(min-width:761px) and (max-width:1020px){.editorial-cover.portrait-stage{padding:23px;}}
 @media(max-width:760px){.editorial-cover.portrait-stage{padding:14px 18px 13px;gap:10px;}}
 @media(max-width:390px){.editorial-cover.portrait-stage{padding:12px 13px 10px;}}
+
+/* Editorial chapter system: fewer boxes, clear reading hierarchy, deliberate contrast. */
+main>section:not(.hero):not(.metrics){padding-block:clamp(64px,8vw,112px)}
+.section-head{padding-bottom:clamp(18px,2.2vw,28px);border-bottom:1px solid var(--line);align-items:end}
+.section-head h2{font-size:clamp(34px,5vw,68px);line-height:1.04}
+.section-kicker{color:var(--accent);font-weight:750}
+.section-desc{line-height:1.75}
+.nav-links a{position:relative}
+.nav-links a.active{color:var(--purple);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--purple) 30%,transparent)}
+.nav-links a.active:after{content:"";position:absolute;bottom:3px;inset-inline:40%;height:2px;background:var(--purple);border-radius:9px}
+.metrics{background:linear-gradient(90deg,color-mix(in srgb,var(--purple) 6%,var(--panel)),var(--panel))}
+.metrics-grid{border-radius:0;border-inline:0;border-block:1px solid var(--line)}
+.metric b{font-size:clamp(24px,3.3vw,40px)}
+.about-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+.about-panel{padding:clamp(26px,4vw,48px);background:linear-gradient(150deg,color-mix(in srgb,var(--purple) 10%,var(--panel)),var(--panel));border-color:color-mix(in srgb,var(--purple) 38%,var(--line));gap:28px}
+.about-panel .big-mark{font-size:76px;line-height:1}
+.about-panel p{font-size:clamp(17px,1.7vw,22px);line-height:1.65;color:var(--text)}
+.about-grid{gap:0;border-top:1px solid var(--line)}
+.about-grid .info-card{background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:24px 18px;align-content:start}
+.about-grid .info-card:nth-child(odd){border-inline-end:1px solid var(--line)}
+.about-grid .info-card h3{font-size:clamp(17px,1.6vw,21px)}
+#stack .stack-grid{gap:0;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+#stack .stack-panel{background:transparent;border:0;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:clamp(22px,3vw,34px);gap:18px}
+#stack .stack-panel h3{font-size:19px;color:var(--text)}
+#stack .tech,.directory-grid .tech{border:0;border-radius:999px;background:var(--panel2);padding:6px 11px}
+#work .project-card.primary{overflow:hidden;isolation:isolate;padding:clamp(26px,4vw,52px)}
+#work .project-card.primary:after{content:"❖";position:absolute;inset-inline-end:-.14em;bottom:-.3em;font-size:clamp(170px,27vw,400px);color:var(--purple);opacity:.045;line-height:1;z-index:-1;pointer-events:none}
+#work .project-card.primary h3{font-size:clamp(42px,6vw,84px);line-height:.95;letter-spacing:-.06em;margin:18px 0 24px}
+#work .mini-project{border-inline-start:3px solid color-mix(in srgb,var(--cyan) 50%,var(--line));background:var(--panel)}
+#platform{background:linear-gradient(180deg,var(--panel),var(--bg) 70%)}
+#platform .sys-grid{gap:0;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+#platform .sys-card{border:0;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:clamp(25px,3.5vw,42px)}
+#platform .sys-card h3{font-size:21px;color:var(--text)}
+#platform .sys-icon{border:0;background:var(--panel2);width:52px;height:52px;border-radius:17px}
+#platform .arch-band{border-color:color-mix(in srgb,var(--purple) 35%,var(--line));padding:clamp(25px,4vw,48px)}
+#philosophy .philosophy{background:transparent;border:0;padding:clamp(24px,4vw,48px) 0}
+#philosophy blockquote{font-size:clamp(25px,4.2vw,51px);letter-spacing:-.025em;line-height:1.3;color:var(--text)}
+.directory-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-block:1px solid var(--line)}
+.directory-count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#portfolio-content .directory-grid{gap:16px}
+#portfolio-content .directory-grid .project-card{min-height:270px;padding:clamp(22px,2.3vw,30px);gap:14px;border-radius:20px}
+.directory-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.directory-no{font:600 12px/1.5 ui-monospace,monospace;color:var(--muted)}
+.directory-grid .project-status{white-space:normal;text-align:end}
+.directory-grid .project-status.active{background:color-mix(in srgb,var(--cyan) 10%,var(--panel))}
+.directory-grid .project-status.beta{color:var(--purple)}
+.directory-grid .directory-host{font-size:12px;margin-top:auto}
+.directory-grid .btn{align-self:stretch}
+.directory-empty{padding:24px;grid-column:1/-1}
+#portfolio-content>h3{padding-top:26px;border-top:1px solid var(--line);margin-top:46px}
+#contact .contact-panel{position:relative;isolation:isolate;overflow:hidden;min-height:300px;padding:clamp(28px,5vw,70px);border-color:color-mix(in srgb,var(--purple) 40%,var(--line));background:radial-gradient(ellipse at 95% 10%,color-mix(in srgb,var(--purple) 15%,var(--panel)),var(--panel) 75%)}
+#contact .contact-panel:after{content:"❖";position:absolute;inset-inline-end:-.12em;top:-.32em;color:var(--purple);font-size:clamp(150px,30vw,440px);opacity:.04;z-index:-1;pointer-events:none;line-height:1}
+.contact-actions .btn{min-height:55px}
+footer a{transition:color .2s ease}
+footer a:hover{color:var(--purple)}
+@media(hover:hover) and (pointer:fine){#stack .stack-panel:hover,#platform .sys-card:hover,.about-grid .info-card:hover{transform:none;background:color-mix(in srgb,var(--purple) 5%,var(--panel));border-color:var(--line)}}
+@media(max-width:760px){.section-head{display:block}.section-head h2{font-size:clamp(32px,8vw,52px)}.about-layout{grid-template-columns:1fr;gap:25px}.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid .info-card{padding:19px 12px}.about-grid .info-card h3{font-size:16px}.about-panel .big-mark{font-size:56px}#work .project-card.primary h3{font-size:44px}#contact .contact-panel{min-height:0}.directory-grid .directory-card-top{align-items:flex-start}}
+@media(max-width:350px){.about-grid{grid-template-columns:1fr}.about-grid .info-card:nth-child(odd){border-inline-end:0}}
+html[dir=rtl] #work .project-card.primary h3,html[dir=rtl] #philosophy blockquote{letter-spacing:0}
+@media(prefers-reduced-motion:reduce){footer a{transition:none}}
