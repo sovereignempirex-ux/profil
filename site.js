@@ -15,7 +15,7 @@
     window.addEventListener('scroll',updateProgress,{passive:true});
     const COMMUNITY_URL='https://vanitasx.com/api/v1/community';
     const liveCells=['liveUsers','liveActive','liveKeys','liveReqs','liveBots'].map(id=>document.getElementById(id));
-    function animateValue(el,to){if(to==null||Number.isNaN(Number(to))){el.textContent='—';return}const from=Number(el.dataset.v||0);el.dataset.v=to;if(to===from||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=Number(to).toLocaleString('en-US');return}const dur=900,t0=performance.now();requestAnimationFrame(function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)})}
+    function animateValue(el,to){const value=Number(to);el.textContent=to==null||!Number.isFinite(value)?'—':value.toLocaleString(document.documentElement.lang==='ar'?'ar-EG':'en-US')}
     async function loadLive(){
       try{
         const r=await fetch(COMMUNITY_URL,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
@@ -29,8 +29,10 @@
         liveCells.forEach(c=>{c.textContent='—';c.dataset.v=''});const st=document.getElementById('liveStamp');if(st)st.textContent=document.documentElement.lang==='ar'?' · غير متاح الآن':' · temporarily unavailable';
       }
     }
-    loadLive();
-    setInterval(()=>{if(!document.hidden)loadLive()},60000);
+    const metrics=document.querySelector('.metrics');
+    let started=false;
+    const startLive=()=>{if(started)return;started=true;loadLive();setInterval(()=>{if(!document.hidden)loadLive()},60000)};
+    if('IntersectionObserver' in window&&metrics){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();startLive()}},{rootMargin:'250px'});observer.observe(metrics)}else startLive();
 const themeButton=document.getElementById('theme-toggle');
 const root=document.documentElement;
 const arabic=root.lang==='ar';
