@@ -35,7 +35,7 @@ const icons = {
 };
 const variants = [['en', '/'], ['ar', '/ar'], ['x-default', '/']];
 await mkdir('dist/ar', { recursive: true });
-for (const file of ['portfolio.css', 'portfolio.js', 'i18n.js', 'site.js', 'profile.json', 'robots.txt', 'site.webmanifest', 'favicon.svg', 'favicon-16.png', 'favicon-32.png', 'icon-512.png', 'apple-touch-icon.png']) {
+for (const file of ['portfolio.css', 'portfolio.js', 'i18n.js', 'site.js', 'profile.json', 'robots.txt', 'site.webmanifest', 'favicon.svg', 'favicon-16.png', 'favicon-32.png', 'icon-512.png', 'apple-touch-icon.png', 'omar-portrait.webp']) {
   await cp(file, 'dist/' + file);
 }
 const indexNowKey = (await readFile('indexnow-key.txt', 'utf8')).trim();
@@ -60,7 +60,7 @@ for (const [language, entry] of Object.entries(copy)) {
   const organization = { '@id': platform + '/#organization' };
   $('script[type="application/ld+json"]').text(JSON.stringify({
     '@context': 'https://schema.org', '@graph': [
-      { ...person, '@type': 'Person', name: 'Omar', alternateName: 'VANITAS', url: site + '/', jobTitle: 'Software Developer',
+      { ...person, '@type': 'Person', name: 'Omar', alternateName: 'VANITAS', url: site + '/', email: 'mailto:omar@vanitasx.com', jobTitle: 'Software Developer',
         sameAs: ['https://github.com/sovereignempirex-ux'], description: entry.description },
       { ...website, '@type': 'WebSite', name: 'Omar Vanitas', url: site + '/', inLanguage: ['en', 'ar'], publisher: person },
       { ...organization, '@type': 'Organization', name: 'Vanitas', url: platform + '/', founder: person },
@@ -93,7 +93,9 @@ for (const [language, entry] of Object.entries(copy)) {
   });
   if(ar) {
     $('.hero-diagram span').each((i,e)=>$(e).text(['01 · إنشاء','02 · ربط','03 · نشر'][i]));
-    $('.portrait-frame img').attr('alt','هوية فانيتاس');
+    $('.portrait-frame img').attr('alt','الصورة الشخصية لعمر');
+    $('.portrait-stage').attr('aria-label','الصورة الشخصية لعمر');
+    $('.copyright').html('© <span id="year">2026</span> فانيتاس · جميع الحقوق محفوظة');
   }
   $('head').append('<meta name="color-scheme" content="light dark">');
   await writeFile(ar ? 'dist/ar/index.html' : 'dist/index.html', $.html());

@@ -15,6 +15,13 @@ for (const language of ['en', 'ar']) {
   assert.equal(graph.find(x => x['@type'] === 'Person')['@id'], base + '/#omar');
   assert.equal(graph.find(x => x['@type'] === 'Organization').founder['@id'], base + '/#omar');
   assert.ok($('#work a[href="https://vanitasx.com"]').length);
+  assert.equal($('.profile-portrait').attr('src'),'/omar-portrait.webp');
+  assert.ok($('.profile-portrait').attr('alt'));
+  assert.ok($('a[href="mailto:omar@vanitasx.com"]').length>=3);
+  assert.ok(!html.includes('omar@vanitasbot.my.id'));
+  assert.equal(graph.find(x=>x['@type']==='Person').email,'mailto:omar@vanitasx.com');
+  assert.ok($('.footer-platform[href="https://vanitasx.com/"]').length);
+  assert.match($('.copyright').text(),language==='ar'?/جميع الحقوق محفوظة/:/ALL RIGHTS RESERVED/);
   assert.ok(!html.includes('github.com/sovereignempirex-ux/vanitas'));
   assert.equal($('#global-language').attr('href'), language === 'ar' ? '/' : '/ar');
   if (language === 'ar') assert.match($('.hero h1').text(), /عمر/);
