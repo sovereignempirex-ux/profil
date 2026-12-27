@@ -43,3 +43,19 @@ try{const stored=localStorage.getItem('vanitas-theme');if(stored==='light'||stor
 colorScheme.addEventListener('change',updateTheme);updateTheme();
 themeButton?.addEventListener('click',()=>{root.dataset.theme=chosenTheme()==='dark'?'light':'dark';try{localStorage.setItem('vanitas-theme',root.dataset.theme)}catch{/* current preference still works */}updateTheme()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navLinks.classList.contains('open')){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.classList.remove('is-open');menuBtn.focus()}});
+
+/* A small, opt-in pointer response: no loops, no touch tracking, no forced motion. */
+const cover=document.querySelector('[data-portrait-depth]');
+if(cover&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let frame=0,bounds=null;
+ const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;bounds=null;cover.style.removeProperty('--light-x');cover.style.removeProperty('--light-y');cover.style.removeProperty('--portrait-x');cover.style.removeProperty('--portrait-y')};
+ cover.addEventListener('pointerenter',()=>{bounds=cover.getBoundingClientRect()});
+ cover.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!bounds)bounds=cover.getBoundingClientRect();
+  const x=Math.max(0,Math.min(1,(e.clientX-bounds.left)/bounds.width)),y=Math.max(0,Math.min(1,(e.clientY-bounds.top)/bounds.height));
+  if(frame)cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{cover.style.setProperty('--light-x',(x*100).toFixed(1)+'%');cover.style.setProperty('--light-y',(y*100).toFixed(1)+'%');cover.style.setProperty('--portrait-x',((x-.5)*5).toFixed(2)+'px');cover.style.setProperty('--portrait-y',((y-.5)*5).toFixed(2)+'px');frame=0});
+ },{passive:true});
+ cover.addEventListener('pointerleave',reset);cover.addEventListener('pointercancel',reset);matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',reset);
+}

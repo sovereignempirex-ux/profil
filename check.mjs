@@ -16,6 +16,9 @@ for (const language of ['en', 'ar']) {
   assert.equal(graph.find(x => x['@type'] === 'Organization').founder['@id'], base + '/#omar');
   assert.ok($('#work a[href="https://vanitasx.com"]').length);
   assert.equal($('.profile-portrait').attr('src'),'/omar-portrait.webp');
+  assert.equal($('.hero-editorial figure[data-portrait-depth] .profile-portrait').length,1);
+  assert.equal($('.profile-portrait').attr('width'),'720');
+  assert.equal($('.profile-portrait').attr('height'),'725');
   assert.ok($('.profile-portrait').attr('alt'));
   assert.ok($('a[href="mailto:omar@vanitasx.com"]').length>=3);
   assert.ok(!html.includes('omar@vanitasbot.my.id'));
