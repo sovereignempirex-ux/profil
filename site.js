@@ -1,0 +1,43 @@
+    const navShell=document.getElementById('navShell');
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    window.addEventListener('scroll',()=>navShell.classList.toggle('scrolled',window.scrollY>24),{passive:true});
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.classList.toggle('is-open',open);menuBtn.setAttribute('aria-label',open?(document.documentElement.lang==='ar'?'إغلاق القائمة':'Close navigation'):(document.documentElement.lang==='ar'?'فتح القائمة':'Open navigation'))});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.classList.remove('is-open')}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+    const sections=[...document.querySelectorAll('main section[id]')], links=[...document.querySelectorAll('.nav-links a')];
+    const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+    sections.forEach(section=>activeObserver.observe(section));
+    const progress=document.getElementById('progress');
+    const updateProgress=()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};
+    window.addEventListener('scroll',updateProgress,{passive:true});
+    const COMMUNITY_URL='https://vanitasx.com/api/v1/community';
+    const liveCells=['liveUsers','liveActive','liveKeys','liveReqs','liveBots'].map(id=>document.getElementById(id));
+    function animateValue(el,to){if(to==null||Number.isNaN(Number(to))){el.textContent='—';return}const from=Number(el.dataset.v||0);el.dataset.v=to;if(to===from||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=Number(to).toLocaleString('en-US');return}const dur=900,t0=performance.now();requestAnimationFrame(function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)})}
+    async function loadLive(){
+      try{
+        const r=await fetch(COMMUNITY_URL,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+        const d=await r.json();
+        animateValue(liveCells[0],d.users?.total);animateValue(liveCells[1],d.users?.active7d);
+        animateValue(liveCells[2],d.activeApiKeys);animateValue(liveCells[3],d.requests24h);
+        animateValue(liveCells[4],d.botsOnline);
+        const st=document.getElementById('liveStamp');
+        if(st)st.textContent=(document.documentElement.lang==='ar'?' · حُدّث ':' · updated ')+new Date(d.generatedAt).toLocaleTimeString(document.documentElement.lang,{hour:'2-digit',minute:'2-digit'});
+      }catch(err){
+        liveCells.forEach(c=>{c.textContent='—';c.dataset.v=''});const st=document.getElementById('liveStamp');if(st)st.textContent=document.documentElement.lang==='ar'?' · غير متاح الآن':' · temporarily unavailable';
+      }
+    }
+    loadLive();
+    setInterval(()=>{if(!document.hidden)loadLive()},60000);
+const themeButton=document.getElementById('theme-toggle');
+const root=document.documentElement;
+const arabic=root.lang==='ar';
+const colorScheme=matchMedia('(prefers-color-scheme: dark)');
+function chosenTheme(){return root.dataset.theme|| (colorScheme.matches?'dark':'light')}
+function updateTheme(){if(themeButton){const dark=chosenTheme()==='dark';themeButton.textContent=arabic?(dark?'الوضع الفاتح':'الوضع الداكن'):(dark?'Light theme':'Dark theme');themeButton.setAttribute('aria-pressed',String(dark))}}
+try{const stored=localStorage.getItem('vanitas-theme');if(stored==='light'||stored==='dark')root.dataset.theme=stored}catch{/* system theme remains */}
+colorScheme.addEventListener('change',updateTheme);updateTheme();
+themeButton?.addEventListener('click',()=>{root.dataset.theme=chosenTheme()==='dark'?'light':'dark';try{localStorage.setItem('vanitas-theme',root.dataset.theme)}catch{/* current preference still works */}updateTheme()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navLinks.classList.contains('open')){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.classList.remove('is-open');menuBtn.focus()}});

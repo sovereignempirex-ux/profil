@@ -4,9 +4,16 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node check.mjs"
+    "test": "node check.mjs && node worker-check.mjs",
+    "dev": "npm run build && cf dev",
+    "build:cloudflare": "npm run build && npm test && cf build && node finalize-cf.mjs && node build-worker.mjs",
+    "deploy:cloudflare": "cf deploy --prebuilt --no-provision"
   },
   "devDependencies": {
-    "cheerio": "1.2.0"
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "cf": "^1.4.0",
+    "cheerio": "1.2.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }
